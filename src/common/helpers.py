@@ -57,12 +57,23 @@ def hexagon(ax, cx, cy, r, fc, ec=None, zorder=2):
     p = Polygon(pts, closed=True, facecolor=fc, edgecolor=ec or fc, zorder=zorder)
     ax.add_patch(p); return p
 
-def honeycomb(ax, x0, y0, cols, rows, r, fc, dx=None, dy=None):
-    """Rows of pointy-top hexagons, offset every other row (as in Fig. 11/12)."""
-    dx = dx if dx is not None else 1.75*r
-    dy = dy if dy is not None else 1.5*r
+def honeycomb(ax, x0, y0, cols, rows, r, fc, dx=None, dy=None, ec="white", lw=1.5):
+    """Rows of pointy-top hexagons, offset every other row (as in Fig. 11/12).
+
+    Spacing leaves a real gap between neighbours (dx ~ 1.9r, dy ~ 1.6r)
+    and every hexagon is drawn with a white edge, so adjacent hexagons
+    never merge into a solid block (the old defaults dx=1.75r, dy=1.5r
+    with ec=fc tiled edge-to-edge with no visible seam).
+    """
+    dx = dx if dx is not None else 1.9*r
+    dy = dy if dy is not None else 1.6*r
     for row in range(rows):
         for col in range(cols):
             cx = x0 + col*dx + (dx/2 if row % 2 else 0)
             cy = y0 + row*dy
-            hexagon(ax, cx, cy, r, fc)
+            hexagon(ax, cx, cy, r, fc, ec=ec, zorder=2)
+            # white seam drawn on top so neighbouring hexagons stay distinct
+            pts = [(cx + r*np.cos(np.pi/6 + k*np.pi/3), cy + r*np.sin(np.pi/6 + k*np.pi/3))
+                   for k in range(6)]
+            ax.add_patch(Polygon(pts, closed=True, facecolor="none",
+                                 edgecolor=ec, linewidth=lw, zorder=3))
