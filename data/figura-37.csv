@@ -1,0 +1,8 @@
+# APROXIMADO - delta = 1 - Gamma_min; Gamma_min da Tabela 4 (dissertacao p.53)
+T_K,delta_pct
+4,22.4
+10,19.0
+15,16.4
+50,10.3
+80,7.8
+150,4.3
