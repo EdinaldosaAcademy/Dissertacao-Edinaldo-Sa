@@ -3,6 +3,13 @@
 Titanium promotes adhesion to the substrate and to the graphite, and
 gold ensures conduction and chemical stability of the connection
 surface (dissertation, p. 14).
+
+Positions measured from the original figure (984x625 px, y measured
+from the bottom in data units): the whole stack sits higher than in
+the first version, with a white margin below the substrate
+(substrate y 0.85-1.75); graphite 1.75-2.00, Ti 2.00-2.22, Au
+2.22-2.62; contacts flush with the graphite ends; evaporation
+arrows end ~0.6 above the Au, not just above it.
 """
 import sys
 from pathlib import Path
@@ -14,22 +21,21 @@ from common.helpers import new_ax, box, save, GOLD
 apply_style()
 fig, ax = new_ax(10, (9.84, 6.25), (0, 10), (0, 6.25))
 ax.set_title("Deposição de contatos metálicos (Ti/Au)", fontweight="bold", pad=12)
-ax.text(5.0, 5.35, "evaporação de Ti/Au", color="#c0392b", ha="center",
+ax.text(5.0, 5.30, "evaporação de Ti/Au", color="#c0392b", ha="center",
         fontsize=12, fontweight="bold")
-# arrows start just below the title text
-for x in (3.6, 6.4):
-    ax.annotate("", xy=(x, 2.35), xytext=(x, 5.05),
+# evaporation arrows: start just below the title, end ~0.3 above the Au
+for x in (3.12, 5.51):
+    ax.annotate("", xy=(x, 2.90), xytext=(x, 5.15),
                 arrowprops=dict(arrowstyle="-|>", color="#c0392b", lw=1.4))
-# substrate, graphite strip, Ti adhesion layer, Au contacts
-# (heights as in the original: graphite ~0.30, Ti ~0.15, Au ~0.35)
-box(ax, 0.4, 0.35, 9.2, 1.05, "#8a9a9b", ec="#2c3e50")
-ax.text(5.0, 0.75, "Si / SiO2", color="white", ha="center", va="center", fontsize=11)
-box(ax, 3.1, 1.4, 3.8, 0.30, "#2c3e50", ec="#2c3e50")
-ax.text(5.0, 1.55, "grafite", color="white", ha="center", va="center", fontsize=10)
-for x in (3.1, 5.85):
-    box(ax, x, 1.7, 1.05, 0.15, "#8a9a9b", ec="#595959")
-    box(ax, x, 1.85, 1.05, 0.35, GOLD, ec="#b8860b")
-ax.text(2.85, 1.77, "Ti (adesão)", color="#595959", ha="right", va="center", fontsize=10)
-ax.text(7.15, 2.02, "Au (condução)", color="#8a6d00", ha="left", va="center", fontsize=10)
+# substrate (with white margin below), graphite strip, Ti, Au contacts
+box(ax, 0.86, 0.85, 8.29, 0.90, "#8a9a9b", ec="#2c3e50")
+ax.text(5.0, 1.30, "Si / SiO2", color="white", ha="center", va="center", fontsize=11)
+box(ax, 2.59, 1.75, 3.45, 0.25, "#2c3e50", ec="#2c3e50")
+ax.text(5.0, 1.88, "grafite", color="white", ha="center", va="center", fontsize=10)
+for x in (2.59, 4.98):
+    box(ax, x, 2.00, 1.06, 0.22, "#8a9a9b", ec="#595959")
+    box(ax, x, 2.22, 1.06, 0.40, GOLD, ec="#b8860b")
+ax.text(2.35, 2.11, "Ti (adesão)", color="#595959", ha="right", va="center", fontsize=10)
+ax.text(6.28, 2.42, "Au (condução)", color="#8a6d00", ha="left", va="center", fontsize=10)
 fig.tight_layout()
 save(fig, 10)
