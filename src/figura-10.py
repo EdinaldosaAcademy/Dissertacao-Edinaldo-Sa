@@ -9,7 +9,7 @@ from the bottom in data units): the whole stack sits higher than in
 the first version, with a white margin below the substrate
 (substrate y 0.85-1.75); graphite 1.75-2.00, Ti 2.00-2.22, Au
 2.22-2.62; contacts flush with the graphite ends; evaporation
-arrows end ~0.6 above the Au, not just above it.
+arrows end ~0.16 above the Au, tips just above it.
 """
 import sys
 from pathlib import Path
@@ -23,10 +23,14 @@ fig, ax = new_ax(10, (9.84, 6.25), (0, 10), (0, 6.25))
 ax.set_title("Deposição de contatos metálicos (Ti/Au)", fontweight="bold", pad=12)
 ax.text(5.0, 5.30, "evaporação de Ti/Au", color="#c0392b", ha="center",
         fontsize=12, fontweight="bold")
-# evaporation arrows: start just below the title, end ~0.3 above the Au
+# evaporation arrows: start just below the title, end ~0.16 above
+# the Au (tips just above it, as in the original). shrinkB=0 so the
+# arrow tip lands exactly at xy (matplotlib's default shrink pulls
+# the visible tip ~0.1 units short of xy)
 for x in (3.12, 5.51):
-    ax.annotate("", xy=(x, 2.90), xytext=(x, 5.15),
-                arrowprops=dict(arrowstyle="-|>", color="#c0392b", lw=1.4))
+    ax.annotate("", xy=(x, 2.78), xytext=(x, 5.15),
+                arrowprops=dict(arrowstyle="-|>", color="#c0392b", lw=1.4,
+                                shrinkA=0, shrinkB=0))
 # substrate (with white margin below), graphite strip, Ti, Au contacts
 box(ax, 0.86, 0.85, 8.29, 0.90, "#8a9a9b", ec="#2c3e50")
 ax.text(5.0, 1.30, "Si / SiO2", color="white", ha="center", va="center", fontsize=11)

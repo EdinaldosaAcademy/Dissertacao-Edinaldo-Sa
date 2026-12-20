@@ -9,9 +9,13 @@ application niche of electron-beam lithography.
 
 Positions measured from the original figure (984x624 px, y measured
 from the bottom in data units): substrate spans y 0.59-1.89 with a
-white margin below it; oxide bars 0.20 wide x 0.30 high sit on the
-substrate top; the meniscus (0.97 x 0.30) sits ON the middle bar,
-centred on the tip axis, and the tip arrow ends inside it.
+white margin below it; oxide bars 0.15 wide x 0.30 high sit on the
+substrate top, evenly spaced, centres at data x 2.63, 4.11, 5.59,
+7.05 (mapped from the original via the substrate edges); the
+meniscus (0.65 x 0.32) sits just right of the middle bar, its left
+edge touching the bar's right edge, centred on the tip axis, and the
+tip arrow ends inside it. The "menisco de H2O" label starts just
+right of the 4th bar, at meniscus height.
 """
 import sys
 from pathlib import Path
@@ -27,22 +31,26 @@ ax.set_title("Litografia por Oxidação Anódica Local (AFM)", fontweight="bold"
 # substrate: HOPG / graphene (anode), with white margin below it
 box(ax, 0.6, 0.59, 8.8, 1.30, "#2c3e50", ec="#2c3e50")
 ax.text(5.0, 1.24, "HOPG / grafeno (ânodo)", color="white", ha="center", va="center", fontsize=11)
-# oxide lines already written: tall narrow bars (0.20 x 0.30) on the
-# substrate top (y = 1.89); the middle one is centred under the tip
-for x in (2.34, 4.17, 5.90, 7.32):
-    box(ax, x, 1.89, 0.20, 0.30, "#ed7d31", ec="#b45309")
-# water meniscus under the tip: wide and flat (0.97 x 0.30), centred
-# on the tip axis x = 6.0, sitting ON the oxide line below the tip
-ax.add_patch(Ellipse((6.0, 2.09), 0.97, 0.30, facecolor="#bcd9f0", edgecolor="#7fb3d5", zorder=3))
+# oxide lines already written: narrow bars (0.15 x 0.30) on the
+# substrate top (y = 1.89), evenly spaced; the middle one ends just
+# left of the tip axis, so the meniscus does not cover it
+for cx in (2.63, 4.11, 5.59, 7.05):
+    box(ax, cx - 0.075, 1.89, 0.15, 0.30, "#ed7d31", ec="#b45309")
+# water meniscus under the tip: (0.65 x 0.32), centred on the tip
+# axis x = 6.0, its left edge just touching the middle bar's right
+# edge, so the bar stays fully visible
+ax.add_patch(Ellipse((6.0, 2.27), 0.65, 0.32, facecolor="#bcd9f0", edgecolor="#7fb3d5", zorder=3))
 # AFM tip: vertical line + arrow down into the meniscus
-ax.annotate("", xy=(6.0, 2.09), xytext=(6.0, 4.09),
+ax.annotate("", xy=(6.0, 2.27), xytext=(6.0, 4.09),
             arrowprops=dict(arrowstyle="-|>", color="#2c3e50", lw=1.8))
 ax.annotate("", xy=(6.0, 4.39), xytext=(6.0, 4.09),
             arrowprops=dict(arrowstyle="-|>", color="#e74c3c", lw=1.8))
 ax.text(6.25, 4.34, "V aplicada", color="#e74c3c", fontsize=11, va="center")
 ax.text(6.25, 3.69, "ponta AFM (cátodo)", fontsize=11, va="center")
 # label to the LEFT of the tip axis, so the arrow never crosses it
-ax.text(5.75, 2.34, "linhas de óxido (padrão)", color="#8a5a00", fontsize=10, ha="right", va="center")
-ax.text(6.60, 2.09, "menisco de H2O", color="#2e75b6", fontsize=10, va="center")
+ax.text(5.75, 2.62, "linhas de óxido (padrão)", color="#8a5a00", fontsize=10, ha="right", va="center")
+# label just RIGHT of the 4th bar (right edge 7.13), at meniscus
+# height, so it never sits on the bar
+ax.text(7.30, 2.25, "menisco de H2O", color="#2e75b6", fontsize=10, va="center")
 fig.tight_layout()
 save(fig, 1)
