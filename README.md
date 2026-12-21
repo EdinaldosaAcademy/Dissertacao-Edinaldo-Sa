@@ -243,7 +243,6 @@ Only the 25 generated figures appear below, each individually, with the original
 
 ---
 
-![Edinaldo Sá](img/figura-39.png)
 
 ---
 
@@ -313,3 +312,5 @@ MIT — see [LICENSE](LICENSE).
 ## Author
 
 **Edinaldo Sá** — https://github.com/EdinaldosaAcademy · https://www.edinaldosa.com.br/ · https://www.linkedin.com/in/edinaldosa/
+
+![Edinaldo Sá](img/figura-39.png)
