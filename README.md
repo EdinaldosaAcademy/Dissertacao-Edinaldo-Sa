@@ -16,7 +16,7 @@ This repository rebuilds the generated figures of the dissertation. The original
 
 ## Figures
 
-Only the 25 generated figures appear below, each individually, with the original caption from the dissertation and its generating script.
+Only the 24 generated figures appear below, each individually, with the original caption from the dissertation and its generating script.
 
 ### Figura 1 — Litografia de varredura por sonda
 ![Figura 1](img/figura-01.png)
@@ -207,14 +207,6 @@ Only the 25 generated figures appear below, each individually, with the original
 
 ---
 
-### Figura 36 — Dependência com o campo magnético, até 70 T, da razão entre as resistências dos dois braços perpendiculares da nanoestrutura de grafite em “L”, medida em seis temperaturas entre 4 K e 150 K
-![Figura 36](img/figura-36.png)
-
-**Figura 36** — Dependência com o campo magnético, até 70 T, da razão entre as resistências dos dois braços perpendiculares da nanoestrutura de grafite em “L”, medida em seis temperaturas entre 4 K e 150 K. A linha tracejada horizontal marca o valor da razão em campo baixo; a seta de traço contínuo indica o campo a partir do qual a razão se desvia desse valor. (Dissertação, p. 52.)
-
-*File: `img/figura-36.png` · Code: `src/figura-36.py`.*
-
----
 
 ### Figura 37 — Desvio máximo estimado δ = 1 − Γmin da razão normalizada em função da temperatura, obtido por leitura gráfica da figura publicada; a linha pontilhada marca metade do valor a 4 K
 ![Figura 37](img/figura-37.png)
@@ -295,9 +287,9 @@ python src/figura-01.py
 
 ## Status
 
-- [x] 25 generated figures rebuilt, with generating code in `src/`.
+- [x] 24 generated figures rebuilt, with generating code in `src/`.
 - [x] Real photographs removed, except the author photo at the end of this README.
-- [ ] Original data for Figures 36 and 37 recovered (current curves use approximate digitised data, labelled as approximate).
+- [ ] Original data for Figure 37 recovered (current curves use approximate digitised data, labelled as approximate).
 
 Image source: `Dissertacao_Edinaldo_Sa_Litografia_Eletronica_v25_0_qx6c.pdf` (161 pages, FURG, 2026).
 

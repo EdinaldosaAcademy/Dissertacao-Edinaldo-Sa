@@ -16,7 +16,7 @@ Este repositório reconstrói as figuras geradas da dissertação. O código ori
 
 ## Figuras
 
-Abaixo aparecem somente as 25 figuras geradas, cada uma isoladamente, com a legenda original da dissertação e o seu script gerador.
+Abaixo aparecem somente as 24 figuras geradas, cada uma isoladamente, com a legenda original da dissertação e o seu script gerador.
 
 ### Figura 1 — Litografia de varredura por sonda
 ![Figura 1](img/figura-01.png)
@@ -207,14 +207,6 @@ Abaixo aparecem somente as 25 figuras geradas, cada uma isoladamente, com a lege
 
 ---
 
-### Figura 36 — Dependência com o campo magnético, até 70 T, da razão entre as resistências dos dois braços perpendiculares da nanoestrutura de grafite em “L”, medida em seis temperaturas entre 4 K e 150 K
-![Figura 36](img/figura-36.png)
-
-**Figura 36** — Dependência com o campo magnético, até 70 T, da razão entre as resistências dos dois braços perpendiculares da nanoestrutura de grafite em “L”, medida em seis temperaturas entre 4 K e 150 K. A linha tracejada horizontal marca o valor da razão em campo baixo; a seta de traço contínuo indica o campo a partir do qual a razão se desvia desse valor. (Dissertação, p. 52.)
-
-*Arquivo: `img/figura-36.png` · Código: `src/figura-36.py`.*
-
----
 
 ### Figura 37 — Desvio máximo estimado δ = 1 − Γmin da razão normalizada em função da temperatura, obtido por leitura gráfica da figura publicada; a linha pontilhada marca metade do valor a 4 K
 ![Figura 37](img/figura-37.png)
@@ -295,9 +287,9 @@ python src/figura-01.py
 
 ## Status
 
-- [x] 25 figuras geradas reconstruídas, com código gerador em `src/`.
+- [x] 24 figuras geradas reconstruídas, com código gerador em `src/`.
 - [x] Fotografias reais removidas, exceto a foto do autor no final deste README.
-- [ ] Dados originais das Figuras 36 e 37 recuperados (as curvas atuais usam dados aproximados digitalizados, rotulados como aproximados).
+- [ ] Dados originais da Figura 37 recuperados (as curvas atuais usam dados aproximados digitalizados, rotulados como aproximados).
 
 Fonte: `Dissertacao_Edinaldo_Sa_Litografia_Eletronica_v25_0_qx6c.pdf` (161 páginas, FURG, 2026).
 
